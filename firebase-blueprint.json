@@ -1,0 +1,306 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile isolated strictly to the owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document path.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified user email address (PII).",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User avatar URL.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "User Preferences",
+      "description": "Persisted user theme, language, notification, and download preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching parent user path.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "system"],
+          "description": "Color theme mode."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "ur"],
+          "description": "UI language (English or Urdu)."
+        },
+        "defaultDownloadFolder": {
+          "type": "string",
+          "description": "Preferred browser/device folder label.",
+          "maxLength": 120
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether download notifications are enabled."
+        },
+        "autoDetectClipboard": {
+          "type": "boolean",
+          "description": "Whether pasted URLs are automatically inspected."
+        },
+        "autoSaveToDevice": {
+          "type": "boolean",
+          "description": "Whether completed downloads prompt device save automatically."
+        },
+        "preferredVideoQuality": {
+          "type": "string",
+          "enum": ["auto", "1080p", "720p", "480p", "original"],
+          "description": "Default preferred video resolution when multiple exist."
+        },
+        "preferredAudioFormat": {
+          "type": "string",
+          "enum": ["mp3", "m4a", "original"],
+          "description": "Default preferred audio format when multiple exist."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last preferences update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "theme",
+        "language",
+        "defaultDownloadFolder",
+        "notificationsEnabled",
+        "autoDetectClipboard",
+        "autoSaveToDevice",
+        "preferredVideoQuality",
+        "preferredAudioFormat",
+        "updatedAt"
+      ]
+    },
+    "DownloadRecord": {
+      "title": "Download Record",
+      "description": "Metadata for a user's completed, failed, cancelled, or soft-deleted download item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique record identifier.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the media item.",
+          "maxLength": 240
+        },
+        "filename": {
+          "type": "string",
+          "description": "Sanitized filename.",
+          "maxLength": 240
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "Authorized media source URL.",
+          "maxLength": 2048
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["video", "audio", "image"],
+          "description": "Media category."
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "MIME type of downloaded media.",
+          "maxLength": 120
+        },
+        "format": {
+          "type": "string",
+          "description": "Short format label (MP4, MP3, JPG, etc.).",
+          "maxLength": 32
+        },
+        "sizeBytes": {
+          "type": "number",
+          "description": "Total file size in bytes."
+        },
+        "checksum": {
+          "type": "string",
+          "description": "SHA-256 checksum hex string when verified.",
+          "maxLength": 128
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Optional thumbnail URL.",
+          "maxLength": 2048
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "failed", "cancelled", "deleted"],
+          "description": "Lifecycle status of the history entry."
+        },
+        "serverJobId": {
+          "type": "string",
+          "description": "Optional backend temporary job ID.",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        },
+        "deletedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when soft-deleted for recovery."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "filename",
+        "sourceUrl",
+        "mediaType",
+        "mimeType",
+        "format",
+        "sizeBytes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecentPlayRecord": {
+      "title": "Recent Play Record",
+      "description": "Recently played media item metadata for quick resumption.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique play history ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Media title.",
+          "maxLength": 240
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["video", "audio", "image"],
+          "description": "Media category."
+        },
+        "format": {
+          "type": "string",
+          "description": "Format label.",
+          "maxLength": 32
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "Source URL or local identifier.",
+          "maxLength": 2048
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Optional thumbnail URL.",
+          "maxLength": 2048
+        },
+        "durationSec": {
+          "type": "number",
+          "description": "Media duration in seconds."
+        },
+        "lastPositionSec": {
+          "type": "number",
+          "description": "Last saved playback position in seconds."
+        },
+        "playedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of playback."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "mediaType",
+        "format",
+        "sourceUrl",
+        "durationSec",
+        "lastPositionSec",
+        "playedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user account profiles restricted strictly to the owning user."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreferences"
+      },
+      "description": "User preferences subcollection restricted to the owning user."
+    },
+    "/users/{userId}/downloads/{downloadId}": {
+      "schema": {
+        "$ref": "#/entities/DownloadRecord"
+      },
+      "description": "User download history and soft-deleted recoverable file metadata."
+    },
+    "/users/{userId}/recentPlays/{playId}": {
+      "schema": {
+        "$ref": "#/entities/RecentPlayRecord"
+      },
+      "description": "User recently played history metadata."
+    }
+  }
+}

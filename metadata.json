@@ -1,0 +1,6 @@
+{
+  "name": "Burhan Computer Academy Pishin - Video Downloader",
+  "description": "Official responsive Progressive Web App video downloader, media manager, and built-in player for Burhan Computer Academy Pishin (برہان کمپیوٹر اکیڈمی پشین).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
