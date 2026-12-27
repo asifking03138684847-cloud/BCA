@@ -39,6 +39,7 @@ import {
   softDeleteDownloadRecord,
 } from './lib/firestoreService';
 import {
+  ApiError,
   cancelDownloadApi,
   cleanupStorageApi,
   deleteDownloadApi,
@@ -336,6 +337,11 @@ export default function App() {
         setActiveJobs((prev) => [job, ...prev.filter((p) => p.id !== job.id)]);
         notify(`Download started: ${job.filename}`, 'success');
       } catch (err) {
+        if (err instanceof ApiError && err.directUrl) {
+          triggerBrowserDownload(err.directUrl, err.filename || 'download');
+          notify(`Direct browser download started: ${err.filename || 'media'}`, 'success');
+          return;
+        }
         const msg = err instanceof Error ? err.message : 'Could not start download.';
         notify(msg, 'error');
       }

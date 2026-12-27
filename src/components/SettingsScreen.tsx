@@ -693,7 +693,11 @@ export function SettingsScreen({
                   <p className="mt-1">Open the deployed app URL in Chrome on Android, tap the in-app Install App button (or browser menu → Add to Home Screen) to launch full-screen like a native app.</p>
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white">Production Deployment</h4>
+                  <h4 className="font-bold text-slate-900 dark:text-white">Vercel Deployment</h4>
+                  <p className="mt-1">Push this project to GitHub, open <strong>vercel.com/new</strong>, import the repository, and click <strong>Deploy</strong> (build settings are pre-configured via <code className="font-mono-nums text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">vercel.json</code> and <code className="font-mono-nums text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">api/index.ts</code>). Afterward, add your <code className="font-mono-nums text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">*.vercel.app</code> domain under <strong>Firebase Console → Authentication → Settings → Authorized domains</strong> so Google Sign-In works.</p>
+                </div>
+                <div>
+                  <h4 className="font-bold text-slate-900 dark:text-white">Production Node.js Deployment</h4>
                   <p className="mt-1">Run <code className="font-mono-nums text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">npm run build</code> and start with <code className="font-mono-nums text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">NODE_ENV=production node server.ts</code>. Configure optional <code className="font-mono-nums text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">MAX_DOWNLOAD_MB</code> and <code className="font-mono-nums text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">DOWNLOAD_TEMP_TTL_HOURS</code> environment variables.</p>
                 </div>
               </div>

@@ -1,6 +1,20 @@
 import type {InspectResult, ServerDownloadJob, ServerStorageInfo} from '../types';
 import {getWorkspaceId} from './utils';
 
+export class ApiError extends Error {
+  status: number;
+  directUrl?: string;
+  filename?: string;
+
+  constructor(message: string, status: number, directUrl?: string, filename?: string) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.directUrl = directUrl;
+    this.filename = filename;
+  }
+}
+
 async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers || {});
   headers.set('X-Workspace-Id', getWorkspaceId());
@@ -20,7 +34,9 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
     const message =
       (data && typeof data.error === 'string' && data.error) ||
       `Request failed (HTTP ${res.status}).`;
-    throw new Error(message);
+    const directUrl = data && typeof data.directUrl === 'string' ? data.directUrl : undefined;
+    const filename = data && typeof data.filename === 'string' ? data.filename : undefined;
+    throw new ApiError(message, res.status, directUrl, filename);
   }
   return data as T;
 }
